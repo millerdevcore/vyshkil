@@ -11,7 +11,19 @@ export function TopicScreen() {
   const topic = id ? topicById(id) : undefined;
 
   useEffect(() => {
-    if (topic) saveProgress(markRead(loadProgress(), topic.id));
+    if (!topic || loadProgress().topicsRead[topic.id]) return;
+
+    const onScroll = () => {
+      // Scroll positions can be fractional even when the page height is rounded.
+      const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      if (window.scrollY <= 0 || remaining > 1) return;
+
+      saveProgress(markRead(loadProgress(), topic.id));
+      window.removeEventListener('scroll', onScroll);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, [topic]);
 
   if (!topic) {
@@ -33,12 +45,7 @@ export function TopicScreen() {
         <img className="topic__chevron" src={chevron} alt="" aria-hidden="true" />
       </div>
 
-      <div className="topic__title-row">
-        <span className="topic__emoji" aria-hidden="true">{topic.icon}</span>
-        <h1 className="h1 topic__title">{topic.title}</h1>
-      </div>
-      <div className="topic__rule" />
-
+      <h1 className="topic__title">{topic.title}</h1>
       <div className="sections">
         {topic.sections.map((s, i) => <SectionView key={i} section={s} />)}
       </div>

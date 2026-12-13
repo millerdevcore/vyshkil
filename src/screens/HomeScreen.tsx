@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { topics } from '../data';
 import { loadProgress } from '../lib/progress';
+import { FINAL_QUESTIONS_PER_TOPIC } from '../lib/types';
 import { Screen } from '../components/Screen';
 import chevron from '../assets/chevron.svg';
 
@@ -10,66 +11,77 @@ export function HomeScreen() {
   const pct = topics.length > 0 ? Math.round((readCount / topics.length) * 100) : 0;
 
   return (
-    <Screen>
-      <header className="home__splash">
-        <img className="home__chevron" src={chevron} alt="Шеврон 122 ОБЗ" />
+    <Screen wide>
+      <header className="home__header">
+        <div className="home__unit">
+          <img src={chevron} alt="" />
+          122 ОБЗ
+        </div>
+        <Link className="prayer-link" to="/prayer">Молитва</Link>
+      </header>
+
+      <div className="home__splash">
+        <div className="home__course">Базовий курс</div>
         <h1 className="h1 home__brand">Вишкіл</h1>
-        <div className="home__course">122 ОБЗ · Базовий курс</div>
         <p className="home__tagline">
           Перелік інформації для військовослужбовців · самопідготовка
         </p>
-      </header>
-
-      <div className="progress-card">
-        <div className="progress-card__head">
-          <span>Прогрес курсу</span>
-          <b>{readCount} / {topics.length} теми</b>
-        </div>
-        <div className="progress-card__track">
-          <div className="progress-card__fill" style={{ width: `${pct}%` }} />
-        </div>
       </div>
 
-      <ul className="topics">
-        {topics.map((t) => {
-          const read = !!progress.topicsRead[t.id];
-          const best = progress.quizBest[t.id];
-          return (
-            <li key={t.id}>
-              <Link className="topic-card" to={`/topic/${t.id}`}>
-                <span className="topic-card__icon" aria-hidden="true">{t.icon}</span>
-                <span className="topic-card__body">
-                  <span className="topic-card__title">{t.title}</span>
-                  <span className="topic-card__meta">
-                    {read
-                      ? <span className="badge badge--read">✓ Прочитано</span>
-                      : <span className="badge badge--unread">Не відкрито</span>}
-                    {best != null && <span className="topic-card__score">Квіз: {best}%</span>}
-                  </span>
-                </span>
-                <span className="topic-card__arrow" aria-hidden="true">→</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="divider"><span className="divider__label">Перевір себе</span></div>
-
-      <Link className="final-card" to="/final">
-        <div className="final-card__row">
-          <div>
-            <div className="final-card__title">🏁 Фінальний тест</div>
-            <div className="final-card__sub">{topics.length * 10} питань з усіх {topics.length} тем · вперемішку</div>
+      <div className="home__content">
+        <section>
+          <div className="progress-card__head">
+            <h2>Прогрес курсу</h2>
+            <span><b>{readCount}</b> / {topics.length} теми</span>
           </div>
-          <span className="final-card__arrow" aria-hidden="true">→</span>
-        </div>
-        {progress.finalBest > 0 && (
-          <div className="final-card__best">Найкращий результат: {progress.finalBest}%</div>
-        )}
-      </Link>
+          <div className="pbar">
+            <div className="pbar__fill" style={{ width: `${pct}%` }} />
+          </div>
 
-      <Link className="about-link" to="/about"><span>Про застосунок</span></Link>
+          <ul className="topics">
+            {topics.map((t, index) => {
+              const read = !!progress.topicsRead[t.id];
+              const best = progress.quizBest[t.id];
+              return (
+                <li key={t.id}>
+                  <Link className="topic-card" to={`/topic/${t.id}`}>
+                    <span className="topic-card__index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="topic-card__title">{t.title}</span>
+                    <span className="topic-card__meta">
+                      {read ? <span className="topic-card__read">✓ Прочитано</span> : 'Не прочитано'}
+                      {best != null && <span>Квіз: {best}%</span>}
+                    </span>
+                    <svg className="arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <Link className="final-card" to="/final">
+          <div className="final-card__body">
+            <h2>Фінальний тест</h2>
+            <p>{topics.length * FINAL_QUESTIONS_PER_TOPIC} питань з усіх {topics.length} тем · вперемішку</p>
+            {progress.finalBest > 0 && (
+              <div className="final-card__best">Найкращий результат: {progress.finalBest}%</div>
+            )}
+          </div>
+          <span className="cta">Перевір себе
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M2 16 15 3M4 3h11v11" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </span>
+        </Link>
+      </div>
+
+      <footer className="home__footer">
+        <Link className="about-link" to="/about">Про застосунок</Link>
+      </footer>
     </Screen>
   );
 }

@@ -20,7 +20,7 @@ export function FinalTestScreen() {
     <Screen>
       <div className="quiz__header">
         <button type="button" className="back" onClick={exit}>✕ Вийти</button>
-        <span className="quiz__title">🏁 Фінальний тест</span>
+        <span className="quiz__title">Фінальний тест</span>
       </div>
 
       <QuizRunner

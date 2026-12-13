@@ -29,7 +29,7 @@ export function ResultScreen({
           <h2 className="mistakes__title">Розбір помилок ({wrong.length})</h2>
           <ul className="mistakes">
             {wrong.map(({ question }) => (
-              <li key={question.id} className="card card--flat mistake-card">
+              <li key={question.id} className="card mistake-card">
                 <p className="mistake-card__q">{question.prompt}</p>
                 <div className="answer-plate">
                   <span className="answer-plate__glyph" aria-hidden="true">✓</span>
