@@ -5,7 +5,7 @@ import { PrayerScreen } from './PrayerScreen';
 import { HomeScreen } from './HomeScreen';
 import { TopicScreen } from './TopicScreen';
 import { topics } from '../data';
-import { loadProgress } from '../lib/progress';
+import { loadProgress, saveProgress } from '../lib/progress';
 
 beforeEach(() => localStorage.clear());
 
@@ -73,4 +73,31 @@ describe('TopicScreen', () => {
       vi.unstubAllGlobals();
     }
   });
+});
+
+it('keeps previous progress and links the fifth lesson to its quiz', () => {
+  saveProgress({
+    topicsRead: { medicine: true, fire: true, communications: true, tactics: true },
+    quizBest: { medicine: 87 },
+    finalBest: 90,
+  });
+  render(
+    <MemoryRouter>
+      <Routes>
+        <Route path="/" element={<HomeScreen />} />
+        <Route path="/topic/:id" element={<TopicScreen />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+  expect(screen.getByText(/Прочитано тем/)).toHaveTextContent('4 / 5');
+  expect(screen.getByText('Квіз: 87%')).toBeInTheDocument();
+  expect(screen.getByText(/50 питань з усіх 5 тем/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: /Обов’язки сержанта/ }));
+  for (const [name, count] of [['У гарнізоні', 8], ['У бою', 12]] as const) {
+    const heading = screen.getByRole('heading', { name });
+    expect(heading.nextElementSibling?.children).toHaveLength(count);
+  }
+  expect(screen.getByText('Для обговорення.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Пройти квіз · 15/ })).toHaveAttribute('href', '/quiz/leadership');
+  expect(loadProgress().finalBest).toBe(90);
 });

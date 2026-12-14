@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { buildFinalTest } from '../lib/finalTest';
+import { FINAL_QUESTIONS_PER_TOPIC } from '../lib/types';
 import { topics } from './index';
 
 describe('content integrity', () => {
@@ -28,9 +30,12 @@ describe('content integrity', () => {
     }
   });
 
-  it('every topic has at least 8 questions', () => {
+  it('builds the advertised final with equal representation for each topic', () => {
+    const questions = buildFinalTest(topics, FINAL_QUESTIONS_PER_TOPIC);
+    expect(questions).toHaveLength(topics.length * FINAL_QUESTIONS_PER_TOPIC);
+    expect(new Set(topics.map(t => t.id)).size).toBe(topics.length);
     for (const t of topics) {
-      expect(t.questions.length, `${t.id} question count`).toBeGreaterThanOrEqual(8);
+      expect(questions.filter(q => t.questions.includes(q)), t.id).toHaveLength(FINAL_QUESTIONS_PER_TOPIC);
     }
   });
 

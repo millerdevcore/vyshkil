@@ -148,6 +148,16 @@ export const communications: Topic = {
       body: '**Фонетичний алфавіт НАТО (ICAO)** — стандартизована система кодових слів (Alfa, Bravo, Charlie… Zulu) для чіткої передачі літер і цифр голосом, щоб уникнути непорозумінь незалежно від мови чи перешкод зв’язку. Замінює літери словами, які легко вимовляти та розрізняти (напр. «A» — Alfa, «B» — Bravo).',
     },
     {
+      kind: 'table',
+      heading: 'Фонетичний алфавіт НАТО (ICAO)',
+      rows: [
+        ['A · B · C · D · E · F · G', 'Alfa · Bravo · Charlie · Delta · Echo · Foxtrot · Golf'],
+        ['H · I · J · K · L · M · N', 'Hotel · India · Juliett · Kilo · Lima · Mike · November'],
+        ['O · P · Q · R · S · T · U', 'Oscar · Papa · Quebec · Romeo · Sierra · Tango · Uniform'],
+        ['V · W · X · Y · Z', 'Victor · Whiskey · X-ray · Yankee · Zulu'],
+      ],
+    },
+    {
       kind: 'callout',
       body: 'Перемагає той, хто може захопити та утримувати ініціативу, а для цього треба швидко передавати й обробляти тактичну інформацію. Для цього в арміях країн НАТО розробили спеціальні протоколи доповіді: 3D, ACE (LACE), SALUTE (SALT), MIST, GOTWA.',
     },

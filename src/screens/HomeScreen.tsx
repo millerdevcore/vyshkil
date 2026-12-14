@@ -3,6 +3,8 @@ import { topics } from '../data';
 import { loadProgress } from '../lib/progress';
 import { FINAL_QUESTIONS_PER_TOPIC } from '../lib/types';
 import { Screen } from '../components/Screen';
+import { WhatsNew } from '../components/WhatsNew';
+import { whatsNew } from '../data/whatsNew';
 import chevron from '../assets/chevron.svg';
 
 export function HomeScreen() {
@@ -20,6 +22,8 @@ export function HomeScreen() {
         <Link className="prayer-link" to="/prayer">Молитва</Link>
       </header>
 
+      {whatsNew && <WhatsNew announcement={whatsNew} />}
+
       <div className="home__splash">
         <div className="home__course">Базовий курс</div>
         <h1 className="h1 home__brand">Вишкіл</h1>
@@ -32,7 +36,7 @@ export function HomeScreen() {
         <section>
           <div className="progress-card__head">
             <h2>Прогрес курсу</h2>
-            <span><b>{readCount}</b> / {topics.length} теми</span>
+            <span>Прочитано тем · <b>{readCount}</b> / {topics.length}</span>
           </div>
           <div className="pbar">
             <div className="pbar__fill" style={{ width: `${pct}%` }} />
