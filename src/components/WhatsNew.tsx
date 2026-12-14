@@ -14,7 +14,7 @@ function loadDismissedId() {
 
 export function WhatsNew({ announcement }: { announcement: Announcement }) {
   const [dismissedId, setDismissedId] = useState(loadDismissedId);
-  const { id, message, link } = announcement;
+  const { id, items } = announcement;
   if (dismissedId === id) return null;
 
   function dismiss() {
@@ -30,10 +30,16 @@ export function WhatsNew({ announcement }: { announcement: Announcement }) {
     <section className="whats-new" aria-labelledby="whats-new-title">
       <div>
         <h2 id="whats-new-title">Що нового</h2>
-        <p>
-          {message}{' '}
-          {link && <Link to={link.to} onClick={dismiss}>{link.label}</Link>}
-        </p>
+        {items.map(({ message, link }) => (
+          <p key={message}>
+            {message}{' '}
+            {link && (
+              <Link to={link.to} onClick={items.length === 1 ? dismiss : undefined}>
+                {link.label}
+              </Link>
+            )}
+          </p>
+        ))}
       </div>
       <button type="button" aria-label="Закрити повідомлення" onClick={dismiss}>×</button>
     </section>

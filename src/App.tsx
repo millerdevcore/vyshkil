@@ -1,3 +1,4 @@
+import { useOfflineApp } from './lib/useOfflineApp';
 import { useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HomeScreen } from './screens/HomeScreen';
@@ -17,11 +18,12 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const offline = useOfflineApp();
   return (
     <HashRouter>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<HomeScreen />} />
+        <Route path="/" element={<HomeScreen {...offline} />} />
         <Route path="/topic/:id" element={<TopicScreen />} />
         <Route path="/quiz/:id" element={<QuizScreen />} />
         <Route path="/final" element={<FinalTestScreen />} />

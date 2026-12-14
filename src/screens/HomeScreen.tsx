@@ -7,7 +7,7 @@ import { WhatsNew } from '../components/WhatsNew';
 import { whatsNew } from '../data/whatsNew';
 import chevron from '../assets/chevron.svg';
 
-export function HomeScreen() {
+export function HomeScreen({ ready, update }: { ready?: boolean; update?: () => void }) {
   const progress = loadProgress();
   const readCount = topics.filter((t) => progress.topicsRead[t.id]).length;
   const pct = topics.length > 0 ? Math.round((readCount / topics.length) * 100) : 0;
@@ -22,7 +22,12 @@ export function HomeScreen() {
         <Link className="prayer-link" to="/prayer">Молитва</Link>
       </header>
 
-      {whatsNew && <WhatsNew announcement={whatsNew} />}
+      {update ? (
+        <section className="whats-new app-update" aria-label="Оновлення">
+          <h2>Доступна нова версія</h2>
+          <button className="btn-secondary" type="button" onClick={update}>Оновити</button>
+        </section>
+      ) : whatsNew && <WhatsNew announcement={whatsNew} />}
 
       <div className="home__splash">
         <div className="home__course">Базовий курс</div>
@@ -84,6 +89,7 @@ export function HomeScreen() {
       </div>
 
       <footer className="home__footer">
+        {ready && <div className="offline-ready" role="status">✓ Доступно офлайн</div>}
         <Link className="about-link" to="/about">Про застосунок</Link>
       </footer>
     </Screen>

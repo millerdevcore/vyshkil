@@ -90,7 +90,7 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
   justify-content: space-between;
   gap: 12px;
 }
-.home__header { position: relative; padding: 16px 0; flex-wrap: wrap; }
+.home__header { position: relative; padding: 4px 0; flex-wrap: wrap; }
 .home__footer { margin-top: auto; padding-top: 24px; text-align: center; }
 .about-link {
   display: inline-flex;
@@ -113,7 +113,7 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
   clip-path: inset(0 -50vw);
 }
 .home__unit { font-size: 24px; font-weight: 800; color: var(--accent); }
-.home__unit img { height: 48px; }
+.home__unit img { height: 64px; }
 .whats-new {
   display: flex;
   align-items: flex-start;
@@ -126,8 +126,9 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
 }
 .whats-new h2 { font-size: 16px; color: var(--accent); }
 .whats-new p { margin: 4px 0 0; }
+.whats-new p + p { margin-top: 12px; }
 .whats-new a { display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
-.whats-new button {
+.whats-new button:not(.btn-secondary) {
   flex: none;
   width: 44px;
   height: 44px;
@@ -136,7 +137,10 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
   border: 0;
   font-size: 26px;
 }
-.whats-new button:hover, .whats-new a:hover { color: var(--accent); }
+.whats-new button:not(.btn-secondary):hover, .whats-new a:hover { color: var(--accent); }
+.app-update { align-items: center; flex-wrap: wrap; }
+.app-update .btn-secondary { flex: none; }
+.offline-ready { font-size: 14px; color: var(--ok); }
 .home__splash {
   margin: 28px 0 44px;
   padding: clamp(22px, 5vw, 64px);
@@ -212,9 +216,8 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
   .final-card__body p { margin-top: 8px; }
 }
 @media (max-width: 600px) {
-  .home__header { padding: 12px 0; }
   .home__unit { font-size: 19px; gap: 8px; }
-  .home__unit img { height: 40px; }
+  .home__unit img { height: 52px; }
   .prayer-link { padding: 8px 16px; font-size: 13px; }
   .home__splash {
     margin: 0 calc(-1 * var(--gutter)) 24px;
@@ -242,8 +245,8 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
   background: var(--bg);
   border-bottom: var(--border);
 }
-.topic__header { position: sticky; top: 0; z-index: 1; }
-.topic__chevron { height: 44px; }
+.topic__header { padding: 4px 0; position: sticky; top: 0; z-index: 1; }
+.topic__chevron { height: 52px; }
 .topic__title { margin: 32px 0 24px; }
 .sections { display: grid; gap: 28px; }
 .h2 { margin-bottom: 14px; }
@@ -325,9 +328,9 @@ h2 { font-size: clamp(18px, 2.2vw, 22px); }
 .result__actions { display: grid; gap: 12px; margin-top: 24px; }
 
 /* Prayer and app information */
-.info__header { text-align: center; margin: 16px 0 28px; }
-.info__header img { width: 48px; }
-.info__header h1 { margin: 20px auto; text-wrap: balance; }
+.info__header { text-align: center; margin: 4px 0 28px; }
+.info__header img { display: block; margin: auto; width: 48px; }
+.info__header h1 { margin: 8px auto; text-wrap: balance; }
 .prayer p { margin: 0; white-space: pre-line; line-height: 1.6; }
 .prayer p + p { padding-top: 16px; }
 .prayer__cry { text-align: center; margin: 28px 0; font-weight: 700; text-transform: uppercase; }

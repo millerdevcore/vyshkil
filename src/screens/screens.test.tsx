@@ -21,6 +21,20 @@ describe('PrayerScreen', () => {
 });
 
 describe('HomeScreen', () => {
+  it('offers a pending update before showing release notes', () => {
+    const update = vi.fn();
+    const view = render(<MemoryRouter><HomeScreen ready update={update} /></MemoryRouter>);
+    expect(screen.getByRole('status')).toHaveTextContent('Доступно офлайн');
+    expect(screen.queryByText('Що нового')).toBeNull();
+    expect(update).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Оновити' }));
+    expect(update).toHaveBeenCalledOnce();
+
+    view.rerender(<MemoryRouter><HomeScreen /></MemoryRouter>);
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Оновити' })).toBeNull();
+  });
+
   it('links to the prayer in the header and app information in the footer', () => {
     render(<MemoryRouter><HomeScreen /></MemoryRouter>);
     const prayer = screen.getByRole('link', { name: 'Молитва' });
